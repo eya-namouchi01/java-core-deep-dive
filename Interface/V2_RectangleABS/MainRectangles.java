@@ -1,4 +1,4 @@
-package seance1_interfaces_solution;
+package seance1_interfaces_solution.V2_RectangleABS;
 
 
 public class MainRectangles {

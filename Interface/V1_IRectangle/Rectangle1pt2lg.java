@@ -1,4 +1,4 @@
-package seance1_interfaces_solution;
+package seance1_interfaces_solution.V1_IRectangle;
 
 import java.util.Scanner;
 
@@ -17,7 +17,7 @@ import java.util.Scanner;
  * - la longueur >=0 sur la dimension des ordonnées ("en y")
  */
 
-public class Rectangle1pt2lg {
+public class Rectangle1pt2lg implements IRectangle {
 
 	// attributs
 	

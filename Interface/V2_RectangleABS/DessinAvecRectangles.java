@@ -1,4 +1,4 @@
-package seance1_interfaces_solution;
+package seance1_interfaces_solution.V2_RectangleABS;
 
 import java.util.ArrayList;
 
@@ -6,9 +6,16 @@ public class DessinAvecRectangles {
 	
 	// attributs
 	
-	private ArrayList<Rectangle1pt2lg> listeRectangles = new ArrayList<>();
-	
-	// constructeurs
+	//private ArrayList<Rectangle1pt2lg> listeRectangles = new ArrayList<>();
+    //SOLUTION1
+    //private ArrayList<Rectangle2pts> listeRectangles2pts = new ArrayList<>();
+
+    //SOLUTION2
+    private ArrayList<IRectangle> listeRectangles = new ArrayList<>();
+
+
+
+    // constructeurs
 	
 	public DessinAvecRectangles() {}
 	
@@ -21,7 +28,7 @@ public class DessinAvecRectangles {
 	
 	public double aireMoyenne() {
 		int sommeAires=0;
-		for (Rectangle1pt2lg r : listeRectangles)
+		for (IRectangle r : listeRectangles)
 			sommeAires+=r.aire();
 		if (listeRectangles.isEmpty())
 		{

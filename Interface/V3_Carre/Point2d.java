@@ -1,4 +1,4 @@
-package seance1_interfaces_solution;
+package seance1_interfaces_solution.V3_Carre;
 
 import java.util.Scanner;
 
