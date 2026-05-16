@@ -2,8 +2,6 @@ package com.hai822i;
 
 import lombok.Getter;
 
-import javax.print.Doc;
-import java.io.File;
 import java.time.LocalDate;
 
 public class Document {
@@ -37,6 +35,17 @@ public class Document {
     }
 
 
-
-
+    @Override
+    public String toString() {
+        return "Document{" +
+                "reference='" + reference + '\'' +
+                ", titre='" + titre + '\'' +
+                ", auteur='" + auteur + '\'' +
+                ", tailleFichierOctects=" + tailleFichierOctects +
+                ", theme='" + theme + '\'' +
+                ", format='" + format + '\'' +
+                ", dateAjout=" + dateAjout +
+                ", contenu='" + contenu + '\'' +
+                '}';
+    }
 }

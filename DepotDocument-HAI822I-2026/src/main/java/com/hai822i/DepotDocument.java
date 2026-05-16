@@ -5,13 +5,10 @@ import java.util.Map;
 
 public interface DepotDocument {
     void ajouterDocument(Document doc) throws DocumentDejaExistantException;
-    Document rechercherParReference(String ref) throws DocumentIntrouvaleException;
-    void retirerDocument(String ref)throws DocumentIntrouvaleException;
+    Document rechercherParReference(String ref) throws DocumentIntrouvableException;
+    void retirerDocument(String ref)throws DocumentIntrouvableException;
     List<Document> listerTous();
     Map<String, Long> compterParTheme();
     int getTaille();
-
-
-
 
 }

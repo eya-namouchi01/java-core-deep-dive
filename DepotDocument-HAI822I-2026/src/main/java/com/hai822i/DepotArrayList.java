@@ -1,13 +1,12 @@
 package com.hai822i;
 
-import javax.print.Doc;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class DepotArrayList extends AbstractDepot{
+
     private ArrayList<Document> listeDocument;
 
     public DepotArrayList(){
@@ -23,13 +22,13 @@ public class DepotArrayList extends AbstractDepot{
         assert getTaille()== tailleCourrante++;
     }
 
-    public Document rechercherParReference(String ref) throws DocumentIntrouvaleException{
+    public Document rechercherParReference(String ref) throws DocumentIntrouvableException {
         return
         listeDocument.stream().filter(d->d.getReference().equals(ref))
-                .findFirst().orElseThrow(()->new DocumentIntrouvaleException("Document introuvable : " + ref));
+                .findFirst().orElseThrow(()->new DocumentIntrouvableException("Document introuvable : " + ref));
     }
 
-    public void retirerDocument(String ref) throws DocumentIntrouvaleException{
+    public void retirerDocument(String ref) throws DocumentIntrouvableException {
         int tailleCourrante= taille;
         Document doc = rechercherParReference(ref);
         listeDocument.remove(doc);
@@ -43,16 +42,16 @@ public class DepotArrayList extends AbstractDepot{
 
     }
 
-    public List<Document> listerTous(){
+    public List<Document> listerTous() {
+        return new ArrayList<>(listeDocument);
+    }
+
+    public List<Document> listerTousV2(){
         List<Document> liste= new ArrayList<>();
         for(Document doc: listeDocument){
             liste.add(doc);
         }
         return liste;
-    }
-
-    public List<Document> listerTousV2() {
-        return new ArrayList<>(listeDocument);
     }
 
     public Map<String, Long> compterParTheme(){

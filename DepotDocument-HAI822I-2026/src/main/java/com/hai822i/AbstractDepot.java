@@ -6,10 +6,10 @@ public abstract class AbstractDepot implements DepotDocument{
 
     protected AbstractDepot() { this.taille = 0; }
 
-
     public int getTaille(){
         return taille;
     }
+
     protected void verifierNonNull(Document doc) {
         if (doc == null)
             throw new IllegalArgumentException("Document null");

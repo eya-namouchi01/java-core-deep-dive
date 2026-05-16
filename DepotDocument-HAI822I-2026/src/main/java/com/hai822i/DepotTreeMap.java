@@ -12,21 +12,21 @@ public class DepotTreeMap extends AbstractDepot{
 
     public void ajouterDocument(Document doc) throws DocumentDejaExistantException {
         verifierNonNull(doc);
-        if (listeDocument.containsValue(doc))
+        if (listeDocument.containsKey(doc.getReference()))
             throw new DocumentDejaExistantException("Référence déjà existante : " + doc.getReference());
         listeDocument.put(doc.getReference(), doc);
         taille++;
     }
 
 
-    public Document rechercherParReference(String ref) throws DocumentIntrouvaleException{
+    public Document rechercherParReference(String ref) throws DocumentIntrouvableException {
         if(listeDocument.containsKey(ref)) return listeDocument.get(ref);
-        else throw new DocumentIntrouvaleException("Document introuvable : " + ref);
+        else throw new DocumentIntrouvableException("Document introuvable : " + ref);
     }
 
-    public void retirerDocument(String reference) throws DocumentIntrouvaleException {
+    public void retirerDocument(String reference) throws DocumentIntrouvableException {
         if (!listeDocument.containsKey(reference))
-            throw new DocumentIntrouvaleException("Document introuvable : " + reference);
+            throw new DocumentIntrouvableException("Document introuvable : " + reference);
         listeDocument.remove(reference);
         taille--;
     }
@@ -35,18 +35,17 @@ public class DepotTreeMap extends AbstractDepot{
         listeDocument.remove(doc.getReference());
     }
 
-    public List<Document> listerTous(){
+    public List<Document> listerTous() {
+        return new ArrayList<>(listeDocument.values());
+    }
+
+    public List<Document> listerTousV2(){
         List<Document> liste= new ArrayList<>();
         for(Document doc: listeDocument.values()){
             liste.add(doc);
         }
         return liste;
     }
-
-    public List<Document> listerTousV2() {
-        return new ArrayList<>(listeDocument.values());
-    }
-
 
     @Override
     public Map<String, Long> compterParTheme() {
